@@ -13,6 +13,7 @@ import { useAuth } from '../hooks/useAuth'
 import { ROLES } from '../config/roles'
 import AdminDashboardPage from '../pages/AdminDashboardPage'
 import AddGuestPage from '../pages/AddGuestPage'
+import BackupPage from '../pages/BackupPage'
 import BookingDetailPage from '../pages/BookingDetailPage'
 import BookingPaymentsPage from '../pages/BookingPaymentsPage'
 import BookingsPage from '../pages/BookingsPage'
@@ -245,6 +246,15 @@ function AppRoutes() {
                   allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST]}
                 >
                   <PaymentsPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="backups"
+              element={
+                <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+                  <BackupPage />
                 </ProtectedRoute>
               }
             />

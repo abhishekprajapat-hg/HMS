@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ClipboardList,
   CreditCard,
+  DatabaseBackup,
   DoorOpen,
   Hotel,
   LayoutDashboard,
@@ -67,6 +68,12 @@ const NAV_ITEMS = [
     roles: [ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST],
   },
   {
+    to: '/backups',
+    label: 'Backups',
+    icon: <DatabaseBackup size={16} />,
+    roles: [ROLES.ADMIN],
+  },
+  {
     to: '/rooms',
     label: 'Rooms',
     icon: <DoorOpen size={16} />,
@@ -116,6 +123,9 @@ function getPageTitle(pathname, fallbackTitle) {
   }
   if (pathname.startsWith('/payments')) {
     return 'Payments'
+  }
+  if (pathname.startsWith('/backups')) {
+    return 'Backups'
   }
   if (/^\/rooms\/[^/]+\/?$/.test(pathname)) {
     return 'Room Detail'
