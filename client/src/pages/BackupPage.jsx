@@ -37,7 +37,7 @@ function BackupPage() {
       const filename = await downloadExcelBackup(params)
       setMessage(`Downloaded ${filename}`)
     } catch (error) {
-      setErrorMessage(error?.response?.data?.message || 'Unable to download backup.')
+      setErrorMessage(error?.message || 'Unable to download backup.')
     } finally {
       setDownloading('')
     }
