@@ -4,6 +4,7 @@ server/node_modules/
 client/dist/
 server/uploads/
 server/sync-backups/
+server/exports/
 
 .env
 client/.env
